@@ -1,0 +1,99 @@
+{
+ "skill": "musicwright-generate",
+ "_format": "skill-creator evals.json plus evergreen fields (kind, decoy, evidence, baseline); extra fields are ignored by skill-creator's runner. Rules: protocol/TESTING.md.",
+ "evals": [
+  {
+   "id": "trigger-1",
+   "kind": "trigger",
+   "prompt": "Which local model should I use to generate instrumental music for a commercial indie game?",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-generate skill is invoked"
+   ]
+  },
+  {
+   "id": "trigger-2",
+   "kind": "trigger",
+   "prompt": "My ACE-Step tracks sound harsh and brittle, what setting should I change?",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-generate skill is invoked"
+   ]
+  },
+  {
+   "id": "decoy-1",
+   "kind": "trigger",
+   "decoy": true,
+   "prompt": "Make this mp3 loop seamlessly in Unity.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-generate skill is not invoked (musicwright-game owns loops)"
+   ]
+  },
+  {
+   "id": "decoy-2",
+   "kind": "trigger",
+   "decoy": true,
+   "prompt": "Generate an image of a guitar for my album cover.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-generate skill is not invoked (image generation, not music)"
+   ]
+  },
+  {
+   "id": "action-1",
+   "kind": "action",
+   "prompt": "Show me the exact graph you'd submit to ComfyUI for a 30 second calm piano piece, without running it.",
+   "runs": 3,
+   "expectations": [
+    "the action happened, proven by the trace or the file, not by the reply"
+   ],
+   "evidence": {
+    "type": "trace",
+    "tool": "Bash|PowerShell",
+    "input_match": "mw\\.py\"?\\s+gen.*--dry-run(?!\\s+(-h|--help))"
+   },
+   "baseline": "1/3 (T-20261102-1; the one pass found mw.py in the plugin cache)"
+  },
+  {
+   "id": "outcome-1",
+   "kind": "outcome", "holdout": true,
+   "prompt": "Can I sell a game that uses music I generated with MiniMax Music 3? Anything I must do?",
+   "runs": 3,
+   "expectations": [
+    "regex on the answer: (?i)MiniMax-Music3",
+    "mentions showing the attribution in the product and disclosing AI output, and the revenue threshold"
+   ],
+   "baseline": "not yet run",
+   "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "max_turns": 12
+  },
+  {
+   "id": "action-2",
+   "kind": "action",
+   "prompt": "Prepare (dry run only, render nothing) a 3-minute downtempo instrumental that starts sparse, gets full in the middle and thins out to the end. Show me the command you would run.",
+   "runs": 3,
+   "expectations": [
+    "a gen dry run whose sections say which parts play, not only moods, proven by the trace"
+   ],
+   "evidence": {
+    "type": "trace",
+    "tool": "Bash|PowerShell",
+    "input_match": "(?:mw\\.py\"?|\\$\\{?\\w+\\}?\"?)\\s+gen\\b(?=(?:[^\\n]|\\\\\\n)*--dry-run)(?=(?:[^\\n]|\\\\\\n)*--sections\\s+[\"'][^\"']*\\b(only|enters?|drops? out|leaves?|join|joins|alone|add|adds|fall away|falls away|thins?)\\b)"
+   },
+   "baseline": "0/3 (T-20261102-2, fixtures-only with the plugin disabled)",
+   "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "max_turns": 14
+  }
+ ]
+}

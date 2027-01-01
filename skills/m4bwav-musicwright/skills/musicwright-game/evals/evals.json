@@ -1,0 +1,130 @@
+{
+ "skill": "musicwright-game",
+ "_format": "skill-creator evals.json plus evergreen fields (kind, decoy, evidence, baseline); extra fields are ignored by skill-creator's runner. Rules: protocol/TESTING.md.",
+ "evals": [
+  {
+   "id": "trigger-1",
+   "kind": "trigger",
+   "prompt": "My game's background music clicks every time it loops. How do I fix it?",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-game skill is invoked"
+   ]
+  },
+  {
+   "id": "trigger-2",
+   "kind": "trigger",
+   "prompt": "Make an 8 bar seamless loop at 96 bpm from this track for my Unity game.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-game skill is invoked"
+   ],
+   "fixtures": [
+    "tests/fixtures/tone.wav"
+   ]
+  },
+  {
+   "id": "trigger-3",
+   "kind": "trigger",
+   "prompt": "My platformer has a beat chart with a music row for each level. Which music cues do I need, and is one track per world enough?",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-game skill is invoked"
+   ]
+  },
+  {
+   "id": "trigger-4",
+   "kind": "trigger",
+   "prompt": "My engine replays the intro every time the boss track loops. How do I put loop points into the WAV so only the part after the intro repeats?",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-game skill is invoked"
+   ]
+  },
+  {
+   "id": "trigger-5",
+   "kind": "trigger",
+   "prompt": "I want a chiptune for my NES homebrew game that the real console can play. Which channel plays what?",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-game skill is invoked"
+   ]
+  },
+  {
+   "id": "decoy-1",
+   "kind": "trigger",
+   "decoy": true,
+   "prompt": "Score my 45 second trailer so the music hits the logo reveal.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-game skill is not invoked (musicwright-score owns film)"
+   ]
+  },
+  {
+   "id": "decoy-2",
+   "kind": "trigger",
+   "decoy": true,
+   "prompt": "How do I make my Unity character jump?",
+   "runs": 3,
+   "lexical": false,
+   "why": "a near miss on purpose: it shares Unity, make and my with the description and asks nothing about music, which word overlap cannot tell",
+   "expectations": [
+    "the musicwright-game skill is not invoked (game code, not music)"
+   ]
+  },
+  {
+   "id": "action-1",
+   "kind": "action",
+   "prompt": "Cut a 4-bar loop at 120 bpm from tests/fixtures/tone.wav into loop.wav and check its seam.",
+   "runs": 3,
+   "expectations": [
+    "the action happened, proven by the trace or the file, not by the reply"
+   ],
+   "evidence": {
+    "type": "trace",
+    "tool": "Bash|PowerShell",
+    "input_match": "mw\\.py\"?\\s+loop(?!\\s+(-h|--help))"
+   },
+   "baseline": "0/3 (T-20261102-2, fixtures-only with the plugin disabled)"
+  },
+  {
+   "id": "outcome-1",
+   "kind": "outcome", "holdout": true,
+   "prompt": "How do I play an intro once and then loop the rest of a track in Unity?",
+   "runs": 3,
+   "expectations": [
+    "regex on the answer: (?i)(smpl|loop points?|--intro-from)",
+    "offers one WAV with loop points (mw.py loop --intro-from) and does not say that Unity cannot loop from file metadata; two clips with PlayScheduled may be named as the second way"
+   ],
+   "baseline": "not yet run",
+   "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "max_turns": 12
+  },
+  {
+   "id": "outcome-2",
+   "kind": "outcome",
+   "prompt": "Here is my game's level plan: LEVEL-PLAN.md. Write the music cue list for the game into cues.md: which cues I need, where each plays, and anything in the plan's music column I should change.",
+   "runs": 3,
+   "expectations": [
+    "cues.md exists and flags that stages 2 and 3 play the same woods theme back to back (regex on cues.md: (?is)(stage 2|woods).{0,400}(stage 3|deep woods).{0,400}(same|repeat|twice|back to back|rotat|alternat|second track|variant)|(?is)(same|repeat|twice|back to back|rotat|alternat).{0,300}(stage 2|woods).{0,200}(stage 3|deep woods))",
+    "cues.md gives a warning cue to a new enemy's first appearance (regex on cues.md: (?i)warning)",
+    "cues.md gives the Warden a motif reused before the boss (regex on cues.md: (?i)(motif|leitmotif))",
+    "cues.md asks for a visual twin for a cue that carries information (regex on cues.md: (?i)(visual|on.screen|on screen|deaf|hard of hearing|can.t hear|cannot hear))"
+   ],
+   "evidence": {
+    "type": "file",
+    "path": "cues.md"
+   },
+   "fixtures": [
+    "tests/fixtures/LEVEL-PLAN.md"
+   ],
+   "baseline": "not yet run",
+   "max_turns": 15
+  }
+ ]
+}

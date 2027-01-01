@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-ux-ui-skill"
+version = "0.6.0"
+description = "Game UX/UI design skill for AI coding agents: anchor new screens on a shipped one, overhaul an existing game's UI, and check it in the running game."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["game-ui", "game-ux", "game-ui-design", "claude-skill", "agent-skill", "anchor", "ui", "ux", "reference", "design", "specification", "wireframe", "prototype"]
+dependencies = []
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40"]
+
+[project.urls]
+Homepage = "https://github.com/SillyToolValley/game-ux-ui-skill"
+Repository = "https://github.com/SillyToolValley/game-ux-ui-skill"
+
+[project.scripts]
+ui-ref = "ui_ref_cli:main"
+game-ux-ui = "ui_ref_cli:main"
+
+[tool.setuptools]
+py-modules = ["ui_ref_cli", "ui_ref_anchor", "ui_ref_measure", "ui_ref_design"]

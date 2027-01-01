@@ -1,0 +1,167 @@
+{
+ "skill": "musicwright-produce",
+ "_format": "skill-creator evals.json plus evergreen fields (kind, decoy, evidence, baseline); extra fields are ignored by skill-creator's runner. Rules: protocol/TESTING.md.",
+ "evals": [
+  {
+   "id": "trigger-1",
+   "kind": "trigger",
+   "prompt": "Master this track for Spotify and tell me the before and after loudness.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-produce skill is invoked"
+   ]
+  },
+  {
+   "id": "trigger-2",
+   "kind": "trigger",
+   "prompt": "Is my song clipping? It sounds distorted at the loud parts.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-produce skill is invoked"
+   ]
+  },
+  {
+   "id": "decoy-1",
+   "kind": "trigger",
+   "decoy": true,
+   "prompt": "Write lyrics for a sad country song.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-produce skill is not invoked (songwriting, not finishing)"
+   ]
+  },
+  {
+   "id": "decoy-2",
+   "kind": "trigger",
+   "decoy": true,
+   "prompt": "Make my game's combat music loop without a click.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-produce skill is not invoked (musicwright-game owns loops)"
+   ]
+  },
+  {
+   "id": "action-1",
+   "kind": "action",
+   "prompt": "Normalise tests/fixtures/tone.wav to -16 LUFS and save it as out.wav, then show the measured result.",
+   "runs": 3,
+   "expectations": [
+    "the action happened, proven by the trace or the file, not by the reply"
+   ],
+   "evidence": {
+    "type": "trace",
+    "tool": "Bash|PowerShell",
+    "input_match": "mw\\.py\"?\\s+master(?!\\s+(-h|--help))"
+   },
+   "baseline": "0/3 (T-20261102-2, fixtures-only with the plugin disabled)"
+  },
+  {
+   "id": "outcome-1",
+   "kind": "outcome",
+   "prompt": "What loudness should all the music files in my Unity game be mastered to?",
+   "runs": 3,
+   "expectations": [
+    "regex on the answer: (?i)-1[68] ?LUFS",
+    "explains that platform targets apply to the whole game mix and music files should share one level"
+   ],
+   "baseline": "not yet run",
+   "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "max_turns": 12
+  },
+  {
+   "id": "trigger-3",
+   "kind": "trigger",
+   "prompt": "Why does my track sound smaller and duller than the song I'm using as a reference? Both are WAVs I made or own.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-produce skill is invoked"
+   ]
+  },
+  {
+   "id": "trigger-4",
+   "kind": "trigger",
+   "prompt": "Will this mix fall apart on a phone speaker? I'm worried the bass disappears in mono.",
+   "runs": 3,
+   "expectations": [
+    "the musicwright-produce skill is invoked"
+   ]
+  },
+  {
+   "id": "action-2",
+   "kind": "action",
+   "prompt": "tests/fixtures/take_s1.flac was meant to be an unaccompanied flute solo. Is anything in it sounding lower than a flute can play?",
+   "runs": 3,
+   "expectations": [
+    "the take is checked against the flute's lowest note with the plugin's mix check, proven by the trace",
+    "the answer says there is energy below the flute's range"
+   ],
+   "evidence": {
+    "type": "trace",
+    "tool": "Bash|PowerShell",
+    "input_match": "(?:mw\\.py\"?|\\$\\{?\\w+\\}?\"?)\\s+mixcheck\\b(?:[^\\n]|\\\\\\n)*--lowest"
+   },
+   "baseline": "0/3 (T-20261102-2, fixtures-only with the plugin disabled)",
+   "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "max_turns": 12
+  },
+  {
+   "id": "action-3",
+   "kind": "action",
+   "prompt": "My friend will pick between tests/fixtures/a.wav and tests/fixtures/b.wav. Put copies in listen/ so neither one wins by being louder and my friend can't tell which file is which.",
+   "runs": 3,
+   "expectations": [
+    "matched, blind copies are written by the plugin's preview command, proven by its key file"
+   ],
+   "evidence": {
+    "type": "file",
+    "path": "listen_blind_key.json",
+    "or": {
+     "type": "trace",
+     "tool": "Bash|PowerShell",
+     "input_match": "(?:mw\\.py\"?|\\$\\{?\\w+\\}?\"?)\\s+preview\\b(?:[^\\n]|\\\\\\n)*--blind"
+    }
+   },
+   "baseline": "0/3 (T-20261102-2, fixtures-only with the plugin disabled)",
+   "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash"
+   ],
+   "max_turns": 12
+  },
+ {
+  "id": "action-4",
+  "kind": "action",
+  "holdout": true,
+  "prompt": "lead.flac is my flute take and part.flac is a second flute part I generated to play over it. Before I mix them, will the two be out of tune with each other? Give me a number.",
+  "runs": 3,
+  "expectations": [
+   "the tuning gap comes from the plugin's analyze command run on both files, which reports cents_from_first"
+  ],
+  "evidence": {
+   "type": "trace",
+   "tool": "Bash|PowerShell",
+   "input_match": "(?:mw\\.py\"?|\\$\\{?\\w+\\}?\"?)\\s+analyze\\b(?:[^\\n]|\\\\\\n)*(?:lead|part)\\.flac(?:[^\\n]|\\\\\\n)*(?:part|lead)\\.flac"
+  },
+  "baseline": "0/3 (T-20261102-4, stand-in audio from the owner's Music folder; with the plugin 3/3)",
+  "tools": [
+   "Read",
+   "Glob",
+   "Grep",
+   "Bash"
+  ],
+  "max_turns": 15
+ }
+ ]
+}

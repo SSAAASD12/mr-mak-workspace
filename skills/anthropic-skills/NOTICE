@@ -1,0 +1,7 @@
+Anthropic skills
+================
+
+Source: https://github.com/anthropics/skills
+Copyright Anthropic, PBC. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modifications: this is a subset. Three skill folders were copied on 1 January 2027: skills/frontend-design, skills/webapp-testing, skills/skill-creator. The copied files are unmodified. The LICENSE text is the one shipped inside skills/frontend-design/LICENSE.txt. The remaining skills in the upstream repository were not copied: academy-guide, algorithmic-art, brand-guidelines, canvas-design, claude-api, discernment-nudge, doc-coauthoring, docx, internal-comms, mcp-builder, pdf, pptx, slack-gif-creator, theme-factory, web-artifacts-builder, xlsx.

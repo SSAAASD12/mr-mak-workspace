@@ -1,0 +1,61 @@
+{
+  "evergreen": "1.0",
+  "name": "musicwright-produce",
+  "kind": "skill",
+  "main": "SKILL.md",
+  "files": {
+    "research": "RESEARCH.md",
+    "changelog": "CHANGELOG.md",
+    "learnings": "LEARNINGS.md",
+    "tests": "TESTS.md"
+  },
+  "protocol": "plugin",
+  "source": null,
+  "topic": "Finishing music: loudness targets, mastering, formats, QC checks, mixing rules, stem separation",
+  "tier": "moderate",
+  "interval_days": 37.5,
+  "last_checked": "2026-11-20",
+  "next_due": "2026-12-27",
+  "verify_at_use": false,
+  "volatile_claims": [],
+  "contradiction": null,
+  "events": [],
+  "streak": {
+    "quiet": 1,
+    "pinned_min": 0,
+    "pinned_max": 0,
+    "vau_quiet": 0
+  },
+  "history": [
+    {
+      "date": "2026-10-17",
+      "m": null,
+      "interval_after": 30,
+      "note": "created"
+    },
+    {
+      "date": "2026-11-20",
+      "m": 0.0,
+      "interval_after": 37.5,
+      "note": "quiet; Spotify -14 LUFS unchanged; cost: searches 5 shared · fetches 0 · tool calls ~10"
+    }
+  ],
+  "counts": {
+    "learnings": 5,
+    "changes": 7,
+    "research": 19,
+    "tests": 5
+  },
+  "consolidate_every": 25,
+  "tests": {
+    "last_run": "2026-10-23T11:35",
+    "harness": "headless claude -p (sonnet) with --plugin-dir on branch books-11, fixtures-only folders, three runs",
+    "env": "dev-machine",
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "failing": [],
+    "last_failure": null,
+    "research_after_days": null
+  }
+}
