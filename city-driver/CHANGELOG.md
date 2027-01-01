@@ -2,6 +2,14 @@
 
 Newest first. One section per published generation.
 
+## generation 135 - 2027-01-01
+
+Added
+- Patch notes for every generation since 128 are on the page now, so the record matches the build
+
+Fixed
+- The progress page was four builds behind and described a game that no longer exists
+
 ## generation 134 - 2027-01-01
 
 Added
