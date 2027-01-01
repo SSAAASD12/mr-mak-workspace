@@ -2,6 +2,16 @@
 
 Newest first. One section per published generation.
 
+## generation 136 - 2027-01-01
+
+Added
+- The gate is open on the north wall, the side the player faces from spawn: two towers, a lintel over a 9 m opening, and the wall runs closed either side of it
+- The courtyard paving follows the ground closely enough that the ground no longer shows through it
+
+Fixed
+- The gate was built on the south wall while its towers and lintel sat on the north one, so the opening was walled over and the wall you look at had no way in
+- The seam across the lower half of the frame and the stepped dark patches were the painted ground coming through the paving, which dipped between its own vertices
+
 ## generation 135 - 2027-01-01
 
 Added
