@@ -2,6 +2,14 @@
 
 Newest first. One section per published generation.
 
+## generation 139 - 2027-01-01
+
+Added
+- Every build stamps a short build id into the page, so a screenshot taken from a build can say which build it came from
+
+Still broken
+- Contact timing is still the old Mint-clip percentages, not re-measured against the KayKit attack clip
+
 ## generation 138 - 2027-01-01
 
 Added
