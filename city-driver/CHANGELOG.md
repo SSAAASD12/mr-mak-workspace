@@ -2,6 +2,19 @@
 
 Newest first. One section per published generation.
 
+## generation 145 - 2027-01-01
+
+Added
+- The frame-locked-sfx skill in docs/skills/frame-locked-sfx: sfx_design.py finds the events in a clip, writes a beat sheet, synthesises one layered hit per beat, muxes without touching the picture, then measures every rendered transient back against the sheet in milliseconds and fails when one is late or missing
+- Verified against a synthetic clip with flashes at 1.00, 2.50 and 4.00 s (found to the frame, delivered within 0.6 ms) and against the arachne walk loop (four beats, 0.8 ms worst drift on the muxed mp4)
+
+Fixed
+- Nothing in the page. This generation adds a build-time tool, so the published build is unchanged
+
+Still broken
+- The layers are synthesised placeholders that prove timing, not taste
+- The analyser reads a cut between text cards as a hit: a 27 s promo clip with a card every second returned 35 beats, so it is for gameplay, not slideshows
+
 ## generation 144 - 2027-01-01
 
 Added

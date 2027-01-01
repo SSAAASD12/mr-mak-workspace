@@ -33,7 +33,7 @@ These six facts force the order of the work below. They come from this build, no
 
 4. **Albedo is not the colour you see.** The build runs ACES filmic at exposure 1.0. A tint sampled from a shaded screenshot then re-tinted through ACES comes back wrong. Sample from unlit flat colour when you have it, otherwise correct by comparing the render, not the hex.
 
-5. **The contract is code, not a paragraph.** `STYLE_CONTRACT` in `city-driver/index.html` holds every arena role, the crowd palette and the light colours. It is greppable, it is read at runtime, and `?style=raw` switches it off so a capture can prove the delta. A style decision that lives only in a doc drifts within two generations.
+5. **The contract is code, not a paragraph.** `STYLE_CONTRACT` in `city-driver/src/style-contract.js` holds every arena role, the crowd palette and the light colours, and `applyStyleContract(THREE, group)` applies it to the built arena. It is greppable, it runs at load, and `?style=raw` switches it off so a capture can prove the delta. A style decision that lives only in a doc drifts within two generations.
 
 6. **Verdicts are separate.** Style, playability, state and restart, build, performance, assets. A build that compiles and a wave that spawns say nothing about whether the sand reads as sand. One verdict never averages into another.
 
@@ -59,15 +59,17 @@ Wrong here: treating a generated clip's artefacts (impossible joints, morphing c
 
 ### 2. Write the contract into the build. 1 h.
 
-`STYLE_CONTRACT` sits immediately before the arena config in `city-driver/index.html`:
+`city-driver/src/style-contract.js` is the contract, and it is a source file on purpose:
 
 ```js
-var STYLE_CONTRACT={version:1,
- source:"city-driver/STYLE.md - authored direction, no reference image sampled",
- locked:!(typeof location<"u"&&/[?&]style=raw/.test(location.search)),
- arena:{...roles...},
- lights:{sun:16773852,sky:14674165,ground:13215864},
- crowd:{roles:[...],palette:[...]}};
+export const STYLE_CONTRACT = {
+    version: 1,
+    source: 'city-driver/STYLE.md - authored direction, no reference image sampled',
+    get locked() { try { return !/[?&]style=raw/.test(location.search); } catch (e) { return true; } },
+    arena: { stoneLit: 15258546, wallLit: 16247250, /* ... */ },
+    lights: { sun: 16773852, sky: 14674165, ground: 13215864 },
+    crowd: { roles: [...], palette: [7035454, 4874042, 7035454, 9340530, 13148286, 4862240, 11814703] },
+};
 ```
 
 The current arena roles, as built:
@@ -88,17 +90,26 @@ The current arena roles, as built:
 | `tile` | #bfa87f | floor slabs |
 | crowd | #6b5a3e, #4a5f3a, #8e8672, #c8a07e, #4a3120, #b4472f | the 2 000 instanced stand-ins |
 
-The crowd palette is the one place where the contract corrected the build instead of describing it: the build sampled ten hues per instance, which put blue, magenta and teal into a Roman bowl that `STYLE.md` says reads as stone, timber and cloth. Six roles, seven weighted slots, no saturated blue. That was the largest mismatch on the frame, so it went first.
+The crowd palette is the one place where the contract corrected the build instead of
+describing it: the build sampled ten hues per instance, which put blue, magenta and
+teal into a Roman bowl that `STYLE.md` says reads as stone, timber and cloth. Six
+roles, seven weighted slots, no saturated blue. That was the largest mismatch on the
+frame, so it went first.
 
 Wrong here: renaming a literal without deciding whether it is the right value. A contract that records drift is a census, not a fix. Both are useful; know which one you are writing.
 
 ### 3. Bind the contract to the thing that draws. 30 min.
 
-Three bindings exist in the build and they cover the whole arena:
+`applyStyleContract(THREE, group)` runs on the built arena group, after the module has
+finished, and does three things:
 
-- `un.crowd.palette` and `un.crowd.lock` read from the contract at module load.
-- Every arena material colour is `STYLE_CONTRACT.arena.<role>`, so one edit repaints one surface class.
-- The light colours are `STYLE_CONTRACT.lights.<role>`.
+- **Materials and lights.** `MATERIAL_ROLES` maps each number the module shipped to a role name, and each material's colour is set to that role's value. One edit repaints one surface class.
+- **The crowd.** The module's ten hues are mapped by index into the seven-slot palette, so the seeded per-instance assignment, the counts and every position survive untouched.
+- **The switch.** `locked` is read once; with `?style=raw` the function returns before it touches anything, which is what makes an A/B capture honest.
+
+The contract is applied to the built group rather than by editing the arena module.
+The module belongs to whoever builds the arena, and a local edit to it is replaced
+the next time they ship; a post-build pass survives that.
 
 Wrong here: binding the contract to a value the renderer then multiplies by a texture. A tinted texture multiplies, so the visible colour is `role x texel`; write that down in the role's note or the next reader will sample the screenshot and get a different number.
 
