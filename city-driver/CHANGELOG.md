@@ -2,6 +2,19 @@
 
 Newest first. One section per published generation.
 
+## generation 138 - 2027-01-01
+
+Added
+- The player carries a gold ring on the ground under his feet, and nothing else in the yard does
+- Every townsperson is now one of the other Adventurers - Ranger, Rogue, Rogue_Hooded, Barbarian, Mage - and their weapons and shields are hidden, so the yard is unarmed
+
+Fixed
+- Two or three knights stood in the crowd beside the player, so "which one am I" was a guess - the Knight model is now the player only
+
+Still broken
+- The gold ring reads as a crescent from the standing camera: the half behind the player is hidden by his body, so it is a hint, not a spotlight
+- Contact timing is still the old Mint-clip percentages, not re-measured against the KayKit attack clip
+
 ## generation 137 - 2027-01-01
 
 Added
