@@ -7,6 +7,7 @@ patch notes in public.
 | --- | --- |
 | `city-driver/CHANGELOG.md` | The patch notes, newest generation first. The game's Discord bot reads this file and nothing else. |
 | `docs/game/` | The built game, served by GitHub Pages: `index.html` plus its `assets/`. Public URL: https://ssaaasd12.github.io/mr-mak-workspace/game/ |
+| `.nojekyll` | Empty marker file. It stops GitHub Pages from running Jekyll over this repo. Delete it and the Pages build fails, so leave it in place. |
 | everything else | The upstream workspace application, unchanged. |
 
 ## How the patch-note poller reads the changelog
