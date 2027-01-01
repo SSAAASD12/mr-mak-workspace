@@ -2,6 +2,15 @@
 
 Newest first. One section per published generation.
 
+## generation 140 - 2027-01-01
+
+Fixed
+- The townsfolk are out of the yard while the wave loop is built: their weapons are skinned to the rig rather than being separate nodes, so hiding them was never going to work, and an empty arena is an honest arena
+
+Still broken
+- The crowd is gone. It comes back once the arena has enemies to watch instead of shoppers
+- Contact timing is still the old Mint-clip percentages, not re-measured against the KayKit attack clip
+
 ## generation 139 - 2027-01-01
 
 Added
