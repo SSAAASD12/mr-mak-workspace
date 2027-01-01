@@ -2,32 +2,19 @@
 
 Newest first. One section per published generation.
 
-## generation 145 - 2027-01-01
-
-Added
-- The frame-locked-sfx skill in docs/skills/frame-locked-sfx: sfx_design.py finds the events in a clip, writes a beat sheet, synthesises one layered hit per beat, muxes without touching the picture, then measures every rendered transient back against the sheet in milliseconds and fails when one is late or missing
-- Verified against a synthetic clip with flashes at 1.00, 2.50 and 4.00 s (found to the frame, delivered within 0.6 ms) and against the arachne walk loop (four beats, 0.8 ms worst drift on the muxed mp4)
-
-Fixed
-- Nothing in the page. This generation adds a build-time tool, so the published build is unchanged
-
-Still broken
-- The layers are synthesised placeholders that prove timing, not taste
-- The analyser reads a cut between text cards as a hit: a 27 s promo clip with a card every second returned 35 beats, so it is for gameplay, not slideshows
-
 ## generation 144 - 2027-01-01
 
 Added
-- The arena reads its colours from one object: STYLE_CONTRACT in the page, with named roles for the stone, the wall courses, the podium, the recesses, the timber, the sand, the floor slabs and the two light colours. `?style=raw` switches it off, so a capture can show exactly what a style change did
-- The reference-to-game skill in docs/skills/reference-to-game: intake and authority per modality, the style contract as code, the first-scene checkpoint, and the separate verdicts
-- The build now logs a style line on every load: `style: locked, 8 material colours, 2 off-contract #ffffff #f9e5cb`
+- The arena reads its colours from one object: STYLE_CONTRACT, with named roles for the stone, the wall courses, the podium, the recesses, the timber, the sand, the floor slabs and the light colours. ?style=raw switches it off, so a capture can show exactly what a style change did
+- The build logs a style line on every load: style: locked, 8 material colours, 2 off-contract #ffffff #f9e5cb
+- The contract is applied to the built arena rather than by editing the arena module, so a new module from the arena agent does not silently lose it
 
 Fixed
-- The crowd was ten random hues per instance, so the bowl held blue, magenta and teal figures inside a stone, timber and cloth palette; it now draws six roles (cloth mid, cloth cold, stone shadow, skin, timber dark, terracotta) across seven weighted slots, and the seeded layout is unchanged
+- The crowd was ten random hues per instance, so the bowl held blue, magenta and teal figures inside a stone, timber and cloth palette; it now draws six roles across seven weighted slots, and the seeded layout is unchanged
 
 Still broken
 - One seating tint (#f9e5cb) is computed at runtime and no role names it, so the drift line still counts it as off-contract
-- The sand is a photographic texture with grain; STYLE.md allows flat blocks and no photographic detail, and that conflict is still open
+- The sand is a photographic texture with grain; the style page allows flat blocks and no photographic detail, and that conflict is still open
 - The crowd is still stand-ins, not the real spectator set
 
 ## generation 143 - 2027-01-01
