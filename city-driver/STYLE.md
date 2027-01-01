@@ -65,6 +65,16 @@ One CC0 family for characters, buildings and props, so the set matches by
 construction rather than by eye. Chosen family and licence go in this section
 before any asset from it ships.
 
-- Chosen family: TBD (decision pending)
-- Licence: TBD
-- Source: TBD
+- Chosen family: KayKit (Kay Lousberg), one author, one hand-painted atlas style.
+- Licence: CC0 1.0. No attribution required; the licence text goes in the repo with the assets.
+- Why: covers characters, skeleton enemies, buildings, dungeon pieces, nature and props in
+  one family, and ships its own humanoid animation set for the same rig, so characters and
+  animation match by construction instead of by tuning.
+- Packs: Adventurers (characters), Character Animations (161 clips), Skeletons (wave
+  enemies), Dungeon (modular pieces), Medieval Builder (walls, gates, buildings), Forest.
+- Rig note: KayKit bone names contain dots (upperarm.l, toes.r) and three's GLTFLoader
+  sanitises them on load (upperarml, toesr). Every retarget map, track rename and animation
+  lookup uses the sanitised names, or it fails silently.
+- Townsfolk: there is no free KayKit townsfolk pack. The six adventurers are the townsfolk.
+- Contact timing: the Mint-clip percentages do not carry over. Re-measure per clip against
+  the KayKit animations before any hit is wired to a frame.
