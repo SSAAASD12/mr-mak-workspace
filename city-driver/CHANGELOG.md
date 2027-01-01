@@ -2,6 +2,25 @@
 
 Newest first. One section per published generation.
 
+## generation 143 - 2027-01-01
+
+Added
+- The Colosseum is the level: the 188 x 156 m building, its 48 m wall, the podium and the seating, built by the arena module with its own four CC0 texture sets, its own sand floor and its three bowl lights
+- The crowd is in: 2000 instanced stand-ins on the seating, on by default
+- The camera sits behind the shoulder in the bowl, 5.6 m out and 2.3 m up, and its arm stops at the podium ellipse
+
+Fixed
+- Spawned enemies were thrown back to the arena spawn every frame: the village walker loop was walking them too, with none of its fields, so it wrote NaN into their position and the guard reset them. Two grunts now stay where they are placed and both take 20 damage on one swing
+- A green band of field showed between the sand and the seating because the terrain heightfield rose above the arena floor inside the building; the terrain now sits below the sand under the footprint
+- Tone mapping was AgX and the midtones read as one flat band: the renderer is on ACES filmic now, exposure 1.0
+- The sun shadow camera covered a 68 m box over a 188 m building, so the wall cast its shadow outside the frustum; the box is 210 m now
+- The arena textures were pinned at anisotropy 8; every texture on a floor or a long wall now uses the renderer maximum
+
+Still broken
+- The seating materials are not final and the crowd is placeholder stand-ins, not the real spectator set
+- The pale slabs on the sand are the module hypogeum trap doors in flat colour, not yet textured
+- Contact timing is still the old Mint-clip percentages, not re-measured against the KayKit attack clip
+
 ## generation 142 - 2027-01-01
 
 Added
