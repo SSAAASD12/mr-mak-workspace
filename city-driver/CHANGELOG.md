@@ -2,6 +2,20 @@
 
 Newest first. One section per published generation.
 
+## generation 142 - 2027-01-01
+
+Added
+- Four skeletons walk in through the gate: the first wave, one at a time up to two alive, 2.5 seconds apart, with the spawn point, the cap and the gap all passed in as parameters
+- The sword now has something to hit. One swing took two grunts from 60 to 40 on the same frame, which is the arc the whole wave design rests on
+
+Fixed
+- The player spawned with his back to the gate, so a forward arc could never touch anything walking out of it - he now starts turned to face it
+- Enemies stood a metre below the player on the plaza because they used the raw ground height; everything that stands on the floor now uses one ground function
+
+Still broken
+- The courtyard is still the arena: the Colosseum is built and not yet swapped in
+- Contact timing is still the old Mint-clip percentages, not re-measured against the KayKit attack clip
+
 ## generation 141 - 2027-01-01
 
 Fixed
