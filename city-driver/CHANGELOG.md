@@ -2,6 +2,18 @@
 
 Newest first. One section per published generation.
 
+## generation 137 - 2027-01-01
+
+Added
+- The knight is KayKit's Knight from the Adventurers pack, with its animation set from the Character Animations pack on the same rig: Idle_A, Walking_A, Running_A and a melee attack, no retarget
+- The whole cast is one family now: the player, the villagers and the buildings are all KayKit, so the player no longer looks like he wandered in from another game
+
+Fixed
+- The player was a realistic proportioned model standing among chibi villagers - the mismatch he named. It is gone, because the player is chibi too
+
+Still broken
+- Contact timing is not re-measured yet: the swing still uses the old Mint-clip percentages, which do not apply to the KayKit attack clip
+
 ## generation 136 - 2027-01-01
 
 Added
