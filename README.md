@@ -1,3 +1,41 @@
+# City Driver - a fork of Mr. Mak Workspace
+
+This fork exists for one thing: publishing **City Driver**, a browser driving game, and keeping its
+patch notes in public.
+
+| Path | What it is |
+| --- | --- |
+| `city-driver/CHANGELOG.md` | The patch notes, newest generation first. The game's Discord bot reads this file and nothing else. |
+| `docs/game/` | The built game, served by GitHub Pages: `index.html` plus its `assets/`. Public URL: https://ssaaasd12.github.io/mr-mak-workspace/game/ |
+| everything else | The upstream workspace application, unchanged. |
+
+## How the patch-note poller reads the changelog
+
+A Discord bot hosted on Wispbyte polls
+
+    https://raw.githubusercontent.com/SSAAASD12/mr-mak-workspace/main/city-driver/CHANGELOG.md
+
+every five minutes, with a cache-busting query parameter and no-cache headers. It takes only the
+newest `## generation N` section at the top of the file and compares N with the last generation it
+posted. It posts only when N is strictly greater, so a stale CDN copy or a repeated poll posts
+nothing, and several generations landing between polls collapse into one note for the latest. The
+section is translated to Hebrew and posted to the `#פאצים` Discord channel. The last posted
+generation lives on the bot's host, not in this repository, so this repo stays the single source of
+truth for what shipped.
+
+## Licence
+
+The repository is MIT; see `LICENSE`. The skills shipped under `.agents/skills/` and
+`.claude/skills/` come with the upstream project under that same MIT licence, and third-party
+components are listed in `THIRD_PARTY_NOTICES.md`. Nothing in this fork relicenses them, and the
+game added here is covered by the same MIT terms.
+
+## Upstream documentation
+
+Everything below this line is the upstream README for the workspace application.
+
+---
+
 # Mr. Mak Workspace
 
 Your CLI agents, a visual Workspace, and access from your phone.
