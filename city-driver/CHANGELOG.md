@@ -2,6 +2,15 @@
 
 Newest first. One section per published generation.
 
+## generation 141 - 2027-01-01
+
+Fixed
+- Pressing Play shows the arena on the first frame. The camera used to be parked on the title view and settle over the next few frames, so the first thing after Play could be a bare field of sky and paving - one frame on a fast machine, seconds on a slow one
+- The sword does 20 damage, not 18. Every wave and every enemy HP in the design was derived from 20, so the 18 was a stale constant
+
+Still broken
+- Contact timing is still the old Mint-clip percentages, not re-measured against the KayKit attack clip
+
 ## generation 140 - 2027-01-01
 
 Fixed
