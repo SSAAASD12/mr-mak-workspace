@@ -1,0 +1,7 @@
+opengame skills
+===============
+
+Source: https://github.com/opengamehq/opengame
+Copyright the OpenGame authors. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modifications: this is a subset. Only the skill folders listed in ../README.md were copied, on 1 January 2027. The copied files themselves are unmodified. The following upstream folders were not copied: opengame-all-in-one, opengame-api, opengame-assets, opengame-cli, opengame-deploy, opengame-sdk, opengame-jam, opengame-mobile, opengame-multiplayer, opengame-production, the montage and trailer skills, and the art-style skills (retro-3d-stylized, retro-cel-shaded, retro-pc-realism, lo-fi-3d-realism, low-poly-realism-style, brush-stroke-shader-style).
